@@ -168,35 +168,72 @@ def resolve_hexagram_number(query: Any) -> int:
 
 
 def parse_yao_position(yao: Any, hex_number: Optional[int] = None) -> int:
-    """Resolve 1..6 (or 7 for 用九/用六 on Qian/Kun)."""
+    """Resolve 1..6 (or 7 for 用九/用六 on Qian/Kun) with strict yin/yang verification."""
+    pos: Optional[int] = None
+    explicit_code: Optional[str] = None
+
+    if isinstance(yao, bool):
+        raise ValueError(f"无法识别爻位：{yao}")
     if isinstance(yao, int):
         if 1 <= yao <= 7:
-            return yao
-        raise ValueError(f"爻位超出范围：{yao}")
-    s = str(yao or "").strip()
-    if s.isdigit():
-        pos = int(s)
-        if 1 <= pos <= 7:
-            return pos
-    mapping = {
-        "初": 1, "初爻": 1, "初九": 1, "初六": 1,
-        "二": 2, "二爻": 2, "九二": 2, "六二": 2,
-        "三": 3, "三爻": 3, "九三": 3, "六三": 3,
-        "四": 4, "四爻": 4, "九四": 4, "六四": 4,
-        "五": 5, "五爻": 5, "九五": 5, "六五": 5,
-        "上": 6, "上爻": 6, "上九": 6, "上六": 6,
-        "用九": 7, "用六": 7, "用": 7,
-    }
-    s_clean = s.replace("动爻", "").replace("动", "").replace("·", "").strip()
-    if s_clean in mapping:
-        pos = mapping[s_clean]
-        if pos == 7 and hex_number not in (None, 1, 2):
-            raise ValueError("仅乾坤两卦含用九/用六")
-        return pos
-    for k, v in mapping.items():
-        if len(k) == 2 and k in s_clean:
-            return v
-    raise ValueError(f"无法识别爻位：{yao}")
+            pos = yao
+        else:
+            raise ValueError(f"爻位超出范围：{yao}")
+    else:
+        s = str(yao or "").strip()
+        if s.isdigit():
+            val = int(s)
+            if 1 <= val <= 7:
+                pos = val
+            else:
+                raise ValueError(f"爻位超出范围：{yao}")
+        else:
+            mapping = {
+                "初": 1, "初爻": 1, "初九": 1, "初六": 1,
+                "二": 2, "二爻": 2, "九二": 2, "六二": 2,
+                "三": 3, "三爻": 3, "九三": 3, "六三": 3,
+                "四": 4, "四爻": 4, "九四": 4, "六四": 4,
+                "五": 5, "五爻": 5, "九五": 5, "六五": 5,
+                "上": 6, "上爻": 6, "上九": 6, "上六": 6,
+                "用九": 7, "用六": 7, "用": 7,
+            }
+            coded = {
+                "初九", "初六", "九二", "六二", "九三", "六三",
+                "九四", "六四", "九五", "六五", "上九", "上六", "用九", "用六",
+            }
+            s_clean = s.replace("动爻", "").replace("动", "").replace("·", "").strip()
+            if s_clean in mapping:
+                pos = mapping[s_clean]
+                if s_clean in coded:
+                    explicit_code = s_clean
+            else:
+                for k, v in mapping.items():
+                    if len(k) == 2 and k in s_clean:
+                        pos = v
+                        if k in coded:
+                            explicit_code = k
+                        break
+
+    if pos is None:
+        raise ValueError(f"无法识别爻位：{yao}")
+
+    if hex_number is not None:
+        if hex_number not in BY_NUMBER:
+            raise ValueError(f"卦序超出 1..64：{hex_number}")
+        meta = BY_NUMBER[hex_number]
+        if pos == 7 and hex_number not in (1, 2):
+            raise ValueError(f"仅乾坤两卦含用九/用六（当前为 #{hex_number} {meta['name']}）")
+        if explicit_code is not None:
+            expected_code = (
+                ("用九" if hex_number == 1 else "用六")
+                if pos == 7
+                else line_code(pos, meta["lines"][pos - 1])
+            )
+            if explicit_code != expected_code:
+                raise ValueError(
+                    f"爻名阴阳不符：#{hex_number} {meta['name']} 第{pos}爻应为「{expected_code}」，但输入为「{explicit_code}」"
+                )
+    return pos
 
 
 def compute_hexagram_geometry(number: int) -> Dict[str, Any]:

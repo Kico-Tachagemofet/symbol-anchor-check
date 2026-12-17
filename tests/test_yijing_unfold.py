@@ -93,6 +93,17 @@ class PublicYijingCorpusTests(unittest.TestCase):
                 total_lines += 1
 
         self.assertEqual(total_lines, 386)
+        bo = json.loads((YIJING_DIR / "23_山地剥.json").read_text(encoding="utf-8"))
+        self.assertEqual(bo["gua_ci"], "剥：不利有攸往。")
+        self.assertIn("得舆", bo["yao"]["上爻"]["yao_ci"])
+        sun = json.loads((YIJING_DIR / "41_山泽损.json").read_text(encoding="utf-8"))
+        self.assertIn("已事遄往", sun["yao"]["初爻"]["yao_ci"])
+        zhongfu = json.loads((YIJING_DIR / "61_风泽中孚.json").read_text(encoding="utf-8"))
+        self.assertIn("月几望", zhongfu["yao"]["四爻"]["yao_ci"])
+        bi = json.loads((YIJING_DIR / "08_水地比.json").read_text(encoding="utf-8"))
+        self.assertFalse(bi["gua_benyi"].startswith("比，毗意反"))
+        dun = json.loads((YIJING_DIR / "33_天山遁.json").read_text(encoding="utf-8"))
+        self.assertFalse(dun["yao"]["四爻"]["benyi"].startswith("好，呼报反"))
         feng = json.loads((YIJING_DIR / "55_雷火丰.json").read_text(encoding="utf-8"))
         self.assertTrue(feng["yao"]["初爻"]["yao_ci"].startswith("初九：遇其配主"))
         self.assertNotIn("归妹以娣", json.dumps(feng, ensure_ascii=False))
@@ -175,6 +186,25 @@ class YijingUnfoldCliTests(unittest.TestCase):
         run_bad_sha = self.run_cli("--hex", "乾", "--yao", "初九", "--yijing-pack", str(v1_dir))
         self.assertNotEqual(run_bad_sha.returncode, 0)
         self.assertIn("mismatch", json.loads(run_bad_sha.stderr)["error"])
+
+    def test_strict_yao_polarity_and_yong_validation_plus_all_386_valid_lines(self):
+        # Mismatched yin/yang or invalid '7'/Yong must fail-closed with JSON error on stderr
+        for bad_hex, bad_yao in [("乾", "初六"), ("乾", "用六"), ("坤", "用九"), ("屯", "7"), ("屯", "用九")]:
+            with self.subTest(hex=bad_hex, yao=bad_yao):
+                run = self.run_cli("--hex", bad_hex, "--yao", bad_yao)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertEqual(run.stdout, "")
+                self.assertIn("error", json.loads(run.stderr))
+
+        # All 386 valid (hex, yao) pairs unfold cleanly without raising
+        for num in range(1, 65):
+            meta = zg.BY_NUMBER[num]
+            for pos in range(1, 7):
+                code = zg.line_code(pos, meta["lines"][pos - 1])
+                res = yu.unfold_yijing(num, code, pack_dir=YIJING_DIR)
+                self.assertEqual(res["commentary_pack"]["moving_line"]["label"], code)
+        self.assertEqual(yu.unfold_yijing(1, "用九", pack_dir=YIJING_DIR)["commentary_pack"]["moving_line"]["label"], "用九")
+        self.assertEqual(yu.unfold_yijing(2, "用六", pack_dir=YIJING_DIR)["commentary_pack"]["moving_line"]["label"], "用六")
 
 
 if __name__ == "__main__":

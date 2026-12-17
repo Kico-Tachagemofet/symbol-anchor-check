@@ -18,21 +18,259 @@
       "revid": 12946270
     }
   },
-  "classic_errata_count": 5,
+  "classic_errata_count": 41,
   "classic_errata": [
     {
+      "hex": 8,
+      "slot": "经传异文对齐",
+      "from": "敺",
+      "to": "驱",
+      "reason": "Aligned {{另|敺|驅}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 9,
+      "slot": "经传异文对齐",
+      "from": "車",
+      "to": "舆",
+      "reason": "Aligned {{另|車|輿}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 9,
+      "slot": "经传异文对齐",
+      "from": "輹",
+      "to": "辐",
+      "reason": "Aligned {{另|輹|輻}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 9,
+      "slot": "经传异文对齐",
+      "from": "得",
+      "to": "德",
+      "reason": "Aligned {{另|得|德}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 12,
+      "slot": "经传异文对齐",
+      "from": "包",
+      "to": "苞",
+      "reason": "Aligned {{另|包|苞}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 13,
+      "slot": "经传异文对齐",
+      "from": "庸",
+      "to": "墉",
+      "reason": "Aligned {{另|庸|墉}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 13,
+      "slot": "经传异文对齐",
+      "from": "庸",
+      "to": "墉",
+      "reason": "Aligned {{另|庸|墉}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 14,
+      "slot": "经传异文对齐",
+      "from": "轝",
+      "to": "车",
+      "reason": "Aligned {{另|轝|車}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 14,
+      "slot": "经传异文对齐",
+      "from": "尫",
+      "to": "彭",
+      "reason": "Aligned {{另|尫|彭}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 14,
+      "slot": "经传异文对齐",
+      "from": "轝",
+      "to": "车",
+      "reason": "Aligned {{另|轝|車}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 16,
+      "slot": "经传异文对齐",
+      "from": "戠",
+      "to": "簪",
+      "reason": "Aligned {{另|戠|簪}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 21,
+      "slot": "经传异文对齐",
+      "from": "昔",
+      "to": "腊",
+      "reason": "Aligned {{另|昔|臘}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 23,
+      "slot": "经传异文对齐",
+      "from": "德車",
+      "to": "得舆",
+      "reason": "Aligned {{另|德車|得輿}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 23,
+      "slot": "gua_ci",
+      "from": "剥：不利。有攸往。",
+      "to": "剥：不利有攸往。",
+      "reason": "Fixes broken negation punctuation per Tuan and Siku Benyi"
+    },
+    {
+      "hex": 26,
+      "slot": "经传异文对齐",
+      "from": "告",
+      "to": "牿",
+      "reason": "Aligned {{另|告|牿}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 29,
+      "slot": "经传异文对齐",
+      "from": "尊酒簋，貳用缶。内約自牖",
+      "to": "樽酒簋贰，用缶，纳约自牖",
+      "reason": "Aligned {{另|尊酒簋，貳用缶。内約自牖|樽酒簋貳，用缶，納約自牖}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 29,
+      "slot": "经传异文对齐",
+      "from": "禔",
+      "to": "祗",
+      "reason": "Aligned {{另|禔|祗}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 30,
+      "slot": "经传异文对齐",
+      "from": "差",
+      "to": "嗟",
+      "reason": "Aligned {{另|差|嗟}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 32,
+      "slot": "经传异文对齐",
+      "from": "震",
+      "to": "振",
+      "reason": "Aligned {{另|震|振}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 34,
+      "slot": "经传异文对齐",
+      "from": "轝",
+      "to": "舆",
+      "reason": "Aligned {{另|轝|輿}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 34,
+      "slot": "经传异文对齐",
+      "from": "腹",
+      "to": "輹",
+      "reason": "Aligned {{另|腹|輹}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 35,
+      "slot": "经传异文对齐",
+      "from": "矢",
+      "to": "失",
+      "reason": "Aligned {{另|矢|失}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
       "hex": 38,
-      "slot": "三爻.yao_ci",
+      "slot": "经传异文对齐",
       "from": "𧤊",
       "to": "掣",
-      "reason": "Avoid CJK Ext-B glyph; matches Siku Benyi"
+      "reason": "Aligned {{另|𧤊|掣}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 40,
+      "slot": "经传异文对齐",
+      "from": "惟",
+      "to": "维",
+      "reason": "Aligned {{另|惟|維}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 41,
+      "slot": "经传异文对齐",
+      "from": "祀",
+      "to": "已",
+      "reason": "Aligned {{另|祀|已}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 45,
+      "slot": "经传异文对齐",
+      "from": "資",
+      "to": "咨",
+      "reason": "Aligned {{另|資|咨}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 46,
+      "slot": "经传异文对齐",
+      "from": "享",
+      "to": "亨",
+      "reason": "Aligned {{另|享|亨}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 47,
+      "slot": "经传异文对齐",
+      "from": "荼荼",
+      "to": "徐徐",
+      "reason": "Aligned {{另|荼荼|徐徐}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 47,
+      "slot": "经传异文对齐",
+      "from": "轝",
+      "to": "车",
+      "reason": "Aligned {{另|轝|車}} with Zhu Xi Benyi / Xiao Xiang"
     },
     {
       "hex": 49,
       "slot": "gua_ci/六二/小象/彖",
       "from": "已日",
       "to": "己日",
-      "reason": "Corrects stem 己 jǐ typo per classical text & Benyi 62"
+      "reason": "Corrects stem 己 jǐ typo per classical text and Benyi 62"
+    },
+    {
+      "hex": 50,
+      "slot": "经传异文对齐",
+      "from": "刑",
+      "to": "形",
+      "reason": "Aligned {{另|刑|形}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 52,
+      "slot": "经传异文对齐",
+      "from": "裂",
+      "to": "列",
+      "reason": "Aligned {{另|裂|列}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 52,
+      "slot": "经传异文对齐",
+      "from": "閽",
+      "to": "薰",
+      "reason": "Aligned {{另|閽|薰}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 52,
+      "slot": "经传异文对齐",
+      "from": "孚",
+      "to": "序",
+      "reason": "Aligned {{另|孚|序}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 56,
+      "slot": "经传异文对齐",
+      "from": "僮",
+      "to": "童",
+      "reason": "Aligned {{另|僮|童}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 56,
+      "slot": "经传异文对齐",
+      "from": "僮",
+      "to": "童",
+      "reason": "Aligned {{另|僮|童}} with Zhu Xi Benyi / Xiao Xiang"
     },
     {
       "hex": 59,
@@ -47,6 +285,20 @@
       "from": "不出门庭，失时极也。",
       "to": "不出门庭，凶，失时极也。",
       "reason": "Restores omitted 凶 per Siku Benyi"
+    },
+    {
+      "hex": 61,
+      "slot": "经传异文对齐",
+      "from": "它",
+      "to": "他",
+      "reason": "Aligned {{另|它|他}} with Zhu Xi Benyi / Xiao Xiang"
+    },
+    {
+      "hex": 61,
+      "slot": "经传异文对齐",
+      "from": "既",
+      "to": "几",
+      "reason": "Aligned {{另|既|几、幾}} with Zhu Xi Benyi / Xiao Xiang"
     },
     {
       "hex": 61,
@@ -888,60 +1140,60 @@
     "05_水天需.json": "7d5d8a814fcc77b344d616b7c3558f697324f5750ebdf75fc28ca84491abeb55",
     "06_天水讼.json": "b2e92ea4f1bbe47f6b386f8a06e53d52f5eea99749fcbf5b42f82177495dd26c",
     "07_地水师.json": "0adeb63a8a8958ceba59714bb947307511fa93019f38d5e95f974fe3661d7f60",
-    "08_水地比.json": "d1ef8e9607527d344c3194441333921fcb6d56c58802bb88b33448924daa8c62",
-    "09_风天小畜.json": "9d3f46e93ea00c0641dc0edfc62eb871cb2e4cde2490e0b63b1f6c80f3bad1e8",
+    "08_水地比.json": "f7747f6c4a87063aac77892365c2aa412c0bf824de45b45fdaf267bee16b32c9",
+    "09_风天小畜.json": "0d8d0f6df1957a9b8305f6a214fced1c7c2467bb7a01e17547c94e396b6a1f95",
     "10_天泽履.json": "f5d1f4f2d03c7c88e77b0e30a9b3cf57c3af3b17bfce39e45209fca44f10c0bd",
     "11_地天泰.json": "e1f210179c5e1a5ed3b85041f3a34b50dd4485fe4c2857c96b5a1f7b5d6226b7",
-    "12_天地否.json": "30bb0570f8eb32dcd05e1715f1a0183995948b325942ccaabbfb816c9b947faa",
-    "13_天火同人.json": "dbc8871746131093b67340407bde435bdb3581930f0109bd81e0fb7c2b90ebd7",
-    "14_火天大有.json": "cb97c882a54f58ab647279c96784030c3017a1f129f2bf5d05360ad8520ad814",
+    "12_天地否.json": "588d57c65552e6aab5257c00c302a18b81b3f3843ebb4d244cf4b74c5d5680db",
+    "13_天火同人.json": "e3d9cf2a89985bbb8c9771cef4bb3e1b3e0d24716aff220d21a277a60a2f2027",
+    "14_火天大有.json": "50f4bdb47c01ccfcca0b2c717fd8ad5aa65c72ceb0a6adfe404c69b77edddc5d",
     "15_地山谦.json": "dc7e72c21b58836c8fbd4823a8a9ecc9c71459104a8aa1c230303cb70e31c5d0",
-    "16_雷地豫.json": "eb2066fabbcf3f66895e6d3455294e35e3d5b56b4c12267f98c111d6d7d283b7",
+    "16_雷地豫.json": "c034d828f84299adbf78b8ac78685aae3377e1af715836de78030b05aa8ffc8b",
     "17_泽雷随.json": "cce3dc850e8fddf0037fdcdc37cefb53746fcc468eadd3bed4d8b6ed1590dd21",
     "18_山风蛊.json": "cbc517f18421b5447e759fcb35da337a852f8471009deaec648cabf15fe75947",
     "19_地泽临.json": "9ad983c11e24d4845b074770d6a7ce0ef3db4c0402f2767a94e2b7fc8b292b87",
     "20_风地观.json": "9a71126b504da2b8b3bd9418a242e1f74e3616935d04fcd0e170940834785ec6",
-    "21_火雷噬嗑.json": "20b15f4050a84cc132af0337a0289f19cd1ee5c164d92d2d20911610d0d82f5f",
+    "21_火雷噬嗑.json": "a937e1b35ac40d49298106f8a4991f8aae17853adfe567e05636434c921a2ee2",
     "22_山火贲.json": "adef34c3cf54a67d1004fd5abd5f400d0d346a84109f666de43547e9baf7c91f",
-    "23_山地剥.json": "92a0617d58707b6bacbb67c1cf4b6de685c93dc3fc29740b559032696aaab86b",
+    "23_山地剥.json": "75f37a04e43a159815a0fff3e72345e7a832129c1621c3fb852969e488c840ff",
     "24_地雷复.json": "7e83e4df7829e6c09dfef3d0b66f1bddab67d67cf1c9f1cea878d3091c3c676b",
     "25_天雷无妄.json": "1e0ef4e96f0417c8df0c44dc16d9419c94f7a6d523cecb35b7d2ee8cf06e1eba",
-    "26_山天大畜.json": "b98d4d09b0e2cc6f447b41f085a18c4708553b14aa18d62362ae05970e979aae",
+    "26_山天大畜.json": "e2df22c5a50af9a0155c8b98593830b33e6ab1360987efafb1485b56e276b50e",
     "27_山雷颐.json": "bc8364ea27d098dd3761498f95c5c8bf698da71c2ae76b9d27d92e7234d73833",
     "28_泽风大过.json": "7b19e8c728a6840d3111781822ee0eac8c68640552c897f37df1e671ab310536",
-    "29_坎为水.json": "3449905a4d5472061b4fe83a19ee5b68bff596181347f7aa222e7a7ded69cb61",
-    "30_离为火.json": "e904a7ef1d74e32308fb1df5f27de87cc91319bd037a3daa35403721e97f0a56",
+    "29_坎为水.json": "0cb9c0bb0ceb1e4238ce60d43e24d8ec5ec2d269de6d234818c6e232fec77fef",
+    "30_离为火.json": "c3e1a1cebb49916a27ddbcb01472eb5cf77a13a40c26618a53f650de99822974",
     "31_泽山咸.json": "469753a4cb82e423ad6772b8441f62640d67792c3a16dc370c622500b9dff74f",
-    "32_雷风恒.json": "d30447dbda8e0d80003a7b39fd7d495248a745429e5b336dea27bf7349f952a7",
-    "33_天山遁.json": "19f64ea71f963bbae506fc9bd47fa9c75d7af7c8f42c9db838db1a13659b868b",
-    "34_雷天大壮.json": "42a8d07a683f9be7c0e41d83bf59a28e8b9f7e91b168f3a4e140ddb61022e353",
-    "35_火地晋.json": "0fdbe6de63081c1976a3d963c4b12289a7f14df3fff7f628a7eac90b65dd6c47",
+    "32_雷风恒.json": "0395b54bac62a5bb7b95957ca7cbf10b51f09ab4c31715cec9161fb24e3ffe9e",
+    "33_天山遁.json": "95be4f1371ead8329f1f2d004da9717137d61b3324c4b1778f4181b2a623ec7b",
+    "34_雷天大壮.json": "5567631042bbc6c76ef1d014f025464ca94132102c674b7b1a292084110702af",
+    "35_火地晋.json": "83ed9e262eab335d316089e5d567ba5c38ec1b8d11464d451b9745899aec1b43",
     "36_地火明夷.json": "a8263fa2c89d849514de6898eb571132d19b14208e7d435c89767afa6137fade",
     "37_风火家人.json": "cd6be6519cdf6dfd3115c8d1f8a405a57b97c2a536300de5f72aada73669ed89",
     "38_火泽睽.json": "44f89512d991da68db51d7a66bd3dc535c428f0e7c793957e37951696500ee79",
     "39_水山蹇.json": "3530b56401c688c50deb4f3a06f68b4ccaec0b335e04dd17e7c8a7a8d5aa917b",
-    "40_雷水解.json": "64ff46aa7096ff8919b10774c47084c99af4edbffc909197cc2000e6d620ffb3",
-    "41_山泽损.json": "7a351175b6225bcc55b54f02f895377fe463346d023b8d727d012cd7e0b47db6",
+    "40_雷水解.json": "c12a2721f3ccfc5f7b546a4427296cf09b4ea31ee3d35b8750f0ad6cef75ee06",
+    "41_山泽损.json": "a7b26320688ecc108753601cf5be3ef098f2334a300b957341b6a8d7f2975f55",
     "42_风雷益.json": "172d13a6c4bf37ffd62b8cef335736a1b16d05efdcf422f972893ba1b3132815",
     "43_泽天夬.json": "a7d28ac9d23a77adebf47ec57aa3e837a0be52f63bc2ef1cbe342aa8775f3581",
     "44_天风姤.json": "442f947a59cc244704d66313a82cb87715382ff9a7a24c32ac726e7767ad44bd",
-    "45_泽地萃.json": "8f2b49c316fa4d9dbc798b7621e976c87d9b3b00e13a8f64ca0f2e5a1d765f85",
-    "46_地风升.json": "b12ac1e1c392d7eeff38147e37fb8759c4d8e04b2fb2c0daba4a7a7328c8fab1",
-    "47_泽水困.json": "954abaf2a572ca9d7e8660af83a4429b66a95e651ca54d73e162c0f6c6837ff8",
+    "45_泽地萃.json": "dc81b545dbdd5a493e5eddd79451b2a6271112eda565df14bbce31dee058c80c",
+    "46_地风升.json": "28683a7b71e10984e7c6c621d8ad59a9aa7224b263afd7565003192d6197692b",
+    "47_泽水困.json": "7a0676350d6b8146e8cef068446f8532dc7117b78768a62a39fbd7a59a8b2083",
     "48_水风井.json": "cdb5da8e2ab5e9a86d8b12b3293188217cf1b4ba1c9e630e09d9f11acac44683",
     "49_泽火革.json": "86adfcd4e954ce21812ce7378598a245d851acf1fc92bf1573dd4a7e80dc833b",
-    "50_火风鼎.json": "255a286fc7fa24e5c38e486cfa992be6bb60048b92e24e0706ba8b15d1cabfc3",
+    "50_火风鼎.json": "47957ae6ed6df8958eee2120b518569bdf173f09b284d2db6a6d8e26e88fb772",
     "51_震为雷.json": "cb3d2bb7a28705ed1c3abca70d3ad3650153ac247ae083a6bd711ea341fa4d7d",
-    "52_艮为山.json": "342bd80f99b5bf1cf58df2dfff7e25c3472cd86112c5688dcf012fa053412911",
+    "52_艮为山.json": "0d9a8596214c5311af57a32d753fc62d065de46cf9109e56bc71ee37110059fb",
     "53_风山渐.json": "c66a5c1669200d0faf4822994729300cacb9bc97ce1bf5edec80d3b697dc1285",
     "54_雷泽归妹.json": "ae6f81a2ac678341b398d2c109b260a750a3578ad3a8d9ce06e073edcd290e83",
     "55_雷火丰.json": "68d8f3bde815e978ec3414fbca2edaa160afadda3a63ddffb842587286bf6b69",
-    "56_火山旅.json": "e05579333a637c4d0cc5b3284ce579cf0ac81a53b8d50681adec393d3b22be75",
+    "56_火山旅.json": "39389dc409314bdcfec981f466de3e387f6b76168c25f19211218b325a16e286",
     "57_巽为风.json": "c32a778857864441f4653d252b4afe55f2bea8ce54e8bf49518cfeb6797f4f0d",
     "58_兑为泽.json": "16d8ec7c6af0082c524f6a144d5962d98e07ebc64e9e68c8e62d34b081b73f99",
     "59_风水涣.json": "5ba5c523e4450d99a60133b8a8997b01b2efed4ec81d4b7a87b107964fbcde3e",
     "60_水泽节.json": "55b266b9d97e26c7267959521603aa13ea806ee84d6d83d43bc4718719905549",
-    "61_风泽中孚.json": "73f3bf6d8605132365de6601bfe2d7623425395328b03fbbc28c5b9e3375aa17",
+    "61_风泽中孚.json": "8a1642b094a9dc21744ba17bdc4ddea423cddd74aef1621125fd4c81b52e17d0",
     "62_雷山小过.json": "df333e03c19662e357fce3b5580e7e542bb4e6667e4a61a950bac603d6e36dd9",
     "63_水火既济.json": "95563620f88ff72d4a96c38f5902a922020cb43a705e077abe92e9ec8317ba1d",
     "64_火水未济.json": "2179a9cc6836235300f8d6ee0d4f641e582f17618f7b882fd5ab383d80569ce1"
