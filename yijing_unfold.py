@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Deterministic Zhouyi geometry & commentary unfolder for symbol-anchor-check.
+
+Zero randomness. Computes 64-hexagram & 386-line positional geometry (上下卦德、互/错/综、
+当位/得中/中重于正、正应/无应、承/乘/比、动变经卦转换) deterministically, and loads
+verified commentary texts in priority order:
+  1. --no-yijing-pack: geometry only
+  2. --yijing-pack <dir>: explicit pack (schema v1 private or schema v2 public)
+  3. SKILL_DIR/yijing.local.json (enabled: true): local private pack
+  4. Default public corpus: SYMBOL_ANCHOR_YIJING_DATA or SKILL_DIR/data/yijing/
+     (Zhouyi classics + Song·Zhu Xi《周易本义》)
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+
+SKILL_DIR = Path(__file__).resolve().parent
+if str(SKILL_DIR) not in sys.path:
+    sys.path.insert(0, str(SKILL_DIR))
+
+import zhouyi_geometry as zg  # noqa: E402
+
+
+class YijingPackError(ValueError):
+    """Raised when an explicitly enabled or default Yijing pack cannot be loaded or fails validation."""
+
+
+def _default_public_dir(skill_dir: Path) -> Path:
+    env_dir = os.environ.get("SYMBOL_ANCHOR_YIJING_DATA")
+    if env_dir and env_dir.strip():
+        return Path(env_dir).expanduser()
+    local_data = skill_dir / "data" / "yijing"
+    if local_data.is_dir():
+        return local_data
+    # Workspace fallback for .agents/.claude skill checkouts inside this repo
+    for parent in skill_dir.parents:
+        cand = parent / "publish" / "symbol-anchor-check" / "data" / "yijing"
+        if cand.is_dir():
+            return cand
+    return local_data
+
+
+def resolve_yijing_pack(
+    explicit: Optional[str] = None,
+    *,
+    disabled: bool = False,
+    config_dir: Optional[Path] = None,
+) -> Optional[Path]:
+    if disabled:
+        if explicit:
+            raise YijingPackError("Choose --yijing-pack OR --no-yijing-pack.")
+        return None
+    if explicit:
+        return Path(explicit).expanduser()
+    cfg_root = Path(config_dir) if config_dir is not None else SKILL_DIR
+    cfg_path = cfg_root / "yijing.local.json"
+    if cfg_path.exists():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if not isinstance(cfg, dict) or not isinstance(cfg.get("enabled"), bool):
+                raise ValueError("enabled must be a boolean")
+            if cfg["enabled"]:
+                raw_pack = cfg.get("pack")
+                if not isinstance(raw_pack, str) or not raw_pack.strip():
+                    raise ValueError("enabled pack requires a path")
+                p = Path(raw_pack).expanduser()
+                return p if p.is_absolute() else (cfg_path.parent / p)
+        except (OSError, ValueError, TypeError) as exc:
+            raise YijingPackError(f"Invalid yijing.local.json configuration: {exc}") from exc
+    return _default_public_dir(cfg_root)
+
+
+def load_verified_manifest(pack_dir: Path) -> Dict[str, Any]:
+    manifest_path = pack_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise YijingPackError(f"Missing manifest.json in {pack_dir}")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise YijingPackError(f"Invalid manifest.json in {pack_dir}: {exc}") from exc
+    if not isinstance(manifest, dict) or manifest.get("hexagram_count") != 64:
+        raise YijingPackError(f"Unexpected manifest schema in {manifest_path}")
+    return manifest
+
+
+def load_verified_corpus(pack_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    manifest = load_verified_manifest(pack_dir)
+    if manifest.get("schema_version") != 1:
+        raise YijingPackError(f"Expected schema_version 1 private pack in {pack_dir}")
+    corpus_file = pack_dir / str(manifest.get("corpus_file") or "zhouyi_yizhu_64.json")
+    if not corpus_file.is_file():
+        raise YijingPackError(f"Missing corpus file: {corpus_file}")
+    raw_bytes = corpus_file.read_bytes()
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+    expected_sha = manifest.get("corpus_sha256")
+    if not isinstance(expected_sha, str) or not expected_sha.strip():
+        raise YijingPackError(f"Missing corpus_sha256 in {pack_dir / 'manifest.json'}")
+    if actual_sha != expected_sha:
+        raise YijingPackError(
+            f"Corpus SHA-256 mismatch for {corpus_file}: expected {expected_sha}, got {actual_sha}"
+        )
+    corpus = json.loads(raw_bytes.decode("utf-8"))
+    return manifest, corpus
+
+
+def _load_verified_public_hexagram(
+    pack_dir: Path,
+    manifest: Dict[str, Any],
+    number: int,
+    name: str,
+) -> Dict[str, Any]:
+    fname = f"{number:02d}_{name}.json"
+    fpath = pack_dir / fname
+    if not fpath.is_file():
+        raise YijingPackError(f"Missing public hexagram file: {fpath}")
+    raw_bytes = fpath.read_bytes()
+    hashes = manifest.get("files_sha256") or {}
+    expected_sha = hashes.get(fname)
+    if not expected_sha:
+        raise YijingPackError(f"Missing SHA-256 entry for {fname} in manifest.json")
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+    if actual_sha != expected_sha:
+        raise YijingPackError(
+            f"Public Yijing SHA-256 mismatch for {fname}: expected {expected_sha}, got {actual_sha}"
+        )
+    return json.loads(raw_bytes.decode("utf-8"))
+
+
+def parse_shorthand_expr(expr: str) -> Tuple[str, str, Optional[str]]:
+    """Parse expressions like '风泽中孚 之 风雷益 动九二' or '风水涣 六四 之 天水讼'."""
+    s = expr.strip()
+    yao_match = re.search(
+        r"(初九|初六|九二|六二|九三|六三|九四|六四|九五|六五|上九|上六|用九|用六|初爻|二爻|三爻|四爻|五爻|上爻)",
+        s,
+    )
+    if not yao_match:
+        raise ValueError(f"未在表达式中识别到动爻（如 九二 / 六四 / 二爻）：{expr}")
+    yao_token = yao_match.group(1)
+    s_wo_yao = (s[: yao_match.start()] + " " + s[yao_match.end() :]).strip()
+    parts = re.split(r"\s*(?:之|⇢|->|→|变)\s*", s_wo_yao)
+    parts = [p.strip(" ，,。·:：()（）") for p in parts if p.strip(" ，,。·:：()（）")]
+    if not parts:
+        raise ValueError(f"未在表达式中识别到本卦：{expr}")
+    main_token = parts[0]
+    chg_token = parts[1] if len(parts) >= 2 else None
+    return main_token, yao_token, chg_token
+
+
+def _build_private_pack_payload(
+    pack_dir: Path,
+    main_num: int,
+    expected_chg_num: int,
+    hu_num: int,
+    yao_key: str,
+    yao_pos: int,
+) -> Dict[str, Any]:
+    manifest, corpus = load_verified_corpus(pack_dir)
+    hex_map = corpus["hexagrams"]
+    main_entry = hex_map[str(main_num)]
+    chg_entry = hex_map[str(expected_chg_num)]
+    hu_entry = hex_map[str(hu_num)]
+    yao_entry = main_entry["yaos"][yao_key]
+    chg_corr_key = zg.YAO_KEYS[yao_pos - 1] if 1 <= yao_pos <= 6 else None
+    chg_corr_yao = chg_entry["yaos"].get(chg_corr_key) if chg_corr_key else None
+
+    return {
+        "enabled": True,
+        "pack_id": manifest["pack_id"],
+        "version": manifest["version"],
+        "authors": manifest["authors"],
+        "corpus_sha256": manifest["corpus_sha256"],
+        "main_hexagram": {
+            "number": main_entry["number"],
+            "name": main_entry["name"],
+            "gua_ci": main_entry["gua_ci"],
+            "tuan": main_entry["tuan"],
+            "da_xiang": main_entry["da_xiang"],
+            "zong_lun": main_entry["zong_lun"],
+        },
+        "moving_line": {
+            "yao_key": yao_key,
+            "label": yao_entry["label"],
+            "yao_ci": yao_entry["yao_ci"],
+            "xiao_xiang": yao_entry["xiao_xiang"],
+        },
+        "nuclear_hexagram_brief": {
+            "number": hu_entry["number"],
+            "name": hu_entry["name"],
+            "gua_ci_text": hu_entry["gua_ci"]["text"],
+            "gua_ci_translation": hu_entry["gua_ci"]["translation"],
+            "tuan_text": hu_entry["tuan"]["text"],
+            "tuan_translation": hu_entry["tuan"]["translation"],
+        },
+        "changed_hexagram": {
+            "number": chg_entry["number"],
+            "name": chg_entry["name"],
+            "gua_ci": chg_entry["gua_ci"],
+            "tuan": chg_entry["tuan"],
+            "da_xiang": chg_entry["da_xiang"],
+            "corresponding_line": (
+                {
+                    "label": chg_corr_yao["label"],
+                    "yao_ci_text": chg_corr_yao["yao_ci"]["text"],
+                    "yao_ci_translation": chg_corr_yao["yao_ci"]["translation"],
+                    "xiao_xiang_text": chg_corr_yao["xiao_xiang"]["text"],
+                }
+                if chg_corr_yao
+                else None
+            ),
+            "zong_lun": chg_entry["zong_lun"],
+        },
+    }
+
+
+def _build_public_pack_payload(
+    pack_dir: Path,
+    manifest: Dict[str, Any],
+    main_geom: Dict[str, Any],
+    hu_geom: Dict[str, Any],
+    chg_geom: Dict[str, Any],
+    yao_key: str,
+    yao_pos: int,
+) -> Dict[str, Any]:
+    main_entry = _load_verified_public_hexagram(pack_dir, manifest, main_geom["number"], main_geom["name"])
+    hu_entry = (
+        main_entry
+        if hu_geom["number"] == main_geom["number"]
+        else _load_verified_public_hexagram(pack_dir, manifest, hu_geom["number"], hu_geom["name"])
+    )
+    chg_entry = (
+        main_entry
+        if chg_geom["number"] == main_geom["number"]
+        else _load_verified_public_hexagram(pack_dir, manifest, chg_geom["number"], chg_geom["name"])
+    )
+    if yao_key in ("用九", "用六"):
+        yao_entry = main_entry["yong"]
+    else:
+        yao_entry = main_entry["yao"][yao_key]
+
+    chg_corr_key = zg.YAO_KEYS[yao_pos - 1] if 1 <= yao_pos <= 6 else None
+    chg_corr_yao = chg_entry["yao"].get(chg_corr_key) if chg_corr_key else None
+
+    return {
+        "mode": "public_benyi",
+        "enabled": True,
+        "schema_version": manifest["schema_version"],
+        "source": "《周易》经传（维基文库公版底本）＋ 宋·朱熹《周易本义》（四库全书本）",
+        "license": manifest.get("license"),
+        "main_hexagram": {
+            "number": main_entry["number"],
+            "name": main_entry["name"],
+            "gua_ci": main_entry["gua_ci"],
+            "tuan": main_entry["tuan"],
+            "da_xiang": main_entry["gua_xiang"],
+            "gua_benyi": main_entry["gua_benyi"],
+            "source": main_entry.get("source"),
+        },
+        "moving_line": {
+            "yao_key": yao_key,
+            "label": yao_entry["label"],
+            "yao_ci": yao_entry["yao_ci"],
+            "xiao_xiang": yao_entry["xiang"],
+            "benyi": yao_entry["benyi"],
+        },
+        "nuclear_hexagram_brief": {
+            "number": hu_entry["number"],
+            "name": hu_entry["name"],
+            "gua_ci": hu_entry["gua_ci"],
+            "da_xiang": hu_entry["gua_xiang"],
+            "gua_benyi": hu_entry["gua_benyi"],
+        },
+        "changed_hexagram": {
+            "number": chg_entry["number"],
+            "name": chg_entry["name"],
+            "gua_ci": chg_entry["gua_ci"],
+            "tuan": chg_entry["tuan"],
+            "da_xiang": chg_entry["gua_xiang"],
+            "gua_benyi": chg_entry["gua_benyi"],
+            "corresponding_line": (
+                {
+                    "label": chg_corr_yao["label"],
+                    "yao_ci": chg_corr_yao["yao_ci"],
+                    "xiao_xiang": chg_corr_yao["xiang"],
+                    "benyi": chg_corr_yao["benyi"],
+                }
+                if chg_corr_yao
+                else None
+            ),
+            "source": chg_entry.get("source"),
+        },
+    }
+
+
+def unfold_yijing(
+    hex_query: Any,
+    yao_query: Any,
+    changed_query: Optional[Any] = None,
+    *,
+    pack_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    main_num = zg.resolve_hexagram_number(hex_query)
+    yao_pos = zg.parse_yao_position(yao_query, hex_number=main_num)
+    main_geom = zg.compute_hexagram_geometry(main_num)
+
+    if yao_pos == 7:
+        yao_key = "用九" if main_num == 1 else "用六"
+    else:
+        yao_key = zg.YAO_KEYS[yao_pos - 1]
+    line_geom = main_geom["yaos"][yao_key]
+
+    expected_chg_num = line_geom["changed_number"]
+    if changed_query is not None and str(changed_query).strip():
+        provided_chg_num = zg.resolve_hexagram_number(changed_query)
+        if provided_chg_num != expected_chg_num:
+            raise ValueError(
+                f"变卦校验不一致：{main_geom['name']} 动 {line_geom['code']}({yao_key}) "
+                f"应变为 #{expected_chg_num} {line_geom['changed_name']}，"
+                f"但输入为 #{provided_chg_num} {zg.BY_NUMBER[provided_chg_num]['name']}"
+            )
+
+    chg_geom = zg.compute_hexagram_geometry(expected_chg_num)
+    hu_num = main_geom["hu_gua"]["number"]
+    hu_geom = zg.compute_hexagram_geometry(hu_num)
+
+    result: Dict[str, Any] = {
+        "_notice": "周易卦爻空间标尺已展开（纯几何模式）；请在 Phase 3.5 / Phase 4 跨符号校验中按爻位约束使用，勿退回无锚点自由发挥。",
+        "summary": {
+            "expression": f"{main_geom['name']}（动{line_geom['code']}）⇢ {chg_geom['name']}",
+            "main_structure": main_geom["structure_compact"],
+            "moving_line_ruler": line_geom["ruler_compact"],
+            "changed_structure": chg_geom["structure_compact"],
+        },
+        "geometry": {
+            "main_hexagram": {k: v for k, v in main_geom.items() if k != "yaos"},
+            "moving_line": line_geom,
+            "nuclear_hexagram": {k: v for k, v in hu_geom.items() if k != "yaos"},
+            "changed_hexagram": {k: v for k, v in chg_geom.items() if k != "yaos"},
+        },
+        "commentary_pack": {"mode": "disabled", "enabled": False},
+        "yizhu_pack": {"enabled": False},
+    }
+
+    if pack_dir is not None:
+        manifest = load_verified_manifest(pack_dir)
+        sv = manifest.get("schema_version")
+        if sv == 1:
+            priv_payload = _build_private_pack_payload(
+                pack_dir, main_num, expected_chg_num, hu_num, yao_key, yao_pos
+            )
+            result["yizhu_pack"] = priv_payload
+            result["commentary_pack"] = {"mode": "private_yizhu", **priv_payload}
+            result["_notice"] = (
+                "周易卦爻空间标尺与《周易译注》一手注疏已展开；"
+                "请在 Phase 3.5 / Phase 4 跨符号校验中按爻位约束与注疏实据使用，勿退回无锚点自由发挥。"
+            )
+        elif sv == 2:
+            result["commentary_pack"] = _build_public_pack_payload(
+                pack_dir, manifest, main_geom, hu_geom, chg_geom, yao_key, yao_pos
+            )
+            result["_notice"] = (
+                "周易卦爻空间标尺与公版经传／朱熹《周易本义》短注已展开；"
+                "请在 Phase 3.5 / Phase 4 跨符号校验中按爻位约束与经传本义实据使用，勿退回无锚点自由发挥。"
+            )
+        else:
+            raise YijingPackError(f"Unsupported manifest schema_version={sv} in {pack_dir}")
+
+    return result
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    reconf = getattr(sys.stdout, "reconfigure", None)
+    if callable(reconf):
+        reconf(encoding="utf-8")
+    reconf_err = getattr(sys.stderr, "reconfigure", None)
+    if callable(reconf_err):
+        reconf_err(encoding="utf-8")
+    parser = argparse.ArgumentParser(
+        description="Unfold Zhouyi hexagram/moving-line spatial geometry and verified commentary."
+    )
+    parser.add_argument("expr", nargs="?", help="Optional shorthand, e.g. '风泽中孚 之 风雷益 动九二'")
+    parser.add_argument("--hex", dest="hex_query", help="Main hexagram name or number (1..64)")
+    parser.add_argument("--yao", dest="yao_query", help="Moving line (1..6, 初爻..上爻, or 初九..上六)")
+    parser.add_argument("--changed", dest="changed_query", help="Optional changed hexagram for fail-closed verification")
+    parser.add_argument("--yijing-pack", dest="yijing_pack", help="Explicit path to a Yijing commentary pack")
+    parser.add_argument("--no-yijing-pack", action="store_true", help="Disable commentary pack (geometry only)")
+    args = parser.parse_args(argv)
+
+    try:
+        if args.expr and not args.hex_query:
+            main_q, yao_q, chg_q = parse_shorthand_expr(args.expr)
+            if args.yao_query:
+                yao_q = args.yao_query
+            if args.changed_query:
+                chg_q = args.changed_query
+        else:
+            if not args.hex_query or not args.yao_query:
+                parser.error("Provide either a shorthand expression or both --hex and --yao.")
+            main_q, yao_q, chg_q = args.hex_query, args.yao_query, args.changed_query
+
+        pack_dir = resolve_yijing_pack(
+            args.yijing_pack,
+            disabled=args.no_yijing_pack,
+            config_dir=SKILL_DIR,
+        )
+        payload = unfold_yijing(main_q, yao_q, chg_q, pack_dir=pack_dir)
+    except (YijingPackError, ValueError) as exc:
+        print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 1
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

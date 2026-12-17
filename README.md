@@ -1,8 +1,13 @@
-# Symbol Anchor Check v4.3
+# Symbol Anchor Check v4.3.2
 
 面向 AI Agent 的塔罗属性与解读 Skill。它以 Golden Dawn / Book T 属性为底稿，先看整场怎样运作，再比较事件解释，最后把有依据的部分写成人能理解的答案。
 
 本 Skill 用于已完成的 **5.1 Lite 完整符号包**及其追问：塔罗主牌与补牌、字卡、占星骰子、易经。它处理已有材料，不负责抽取。随附的 Phase 3 脚本也可以单独展开标准塔罗牌阵的属性；只有属性输出时，工作尚未到达解读终点。
+
+## v4.3.2 改了什么
+
+- 易经数据全面替换为**公版《周易》经传＋宋·朱熹《周易本义》（四库全书本）**，并在 `data/yijing/manifest.json` 锁定维基文库 `revid` 与 SHA-256。
+- 随包提供 `zhouyi_geometry.py` 与双轨 `yijing_unfold.py`（默认随包公版，支持 `--no-yijing-pack` 纯几何及 `--yijing-pack` / `yijing.local.json` 本地挂载）。
 
 ## v4.2 改了什么
 
@@ -40,10 +45,13 @@
 symbol-anchor-check/
 ├── SKILL.md
 ├── phase3_unfold.py
+├── yijing_unfold.py             # 易经爻位几何与公版经传／本义展开
+├── zhouyi_geometry.py           # 纯传统爻位与互错综几何引擎
+├── card_meanings.py             # 可选大阿卡纳牌意读取器
 ├── references/                  # 输入、图像与可选口吻
 ├── data/
 │   ├── tarot/                   # 标准 78 张：atu / pips / courts
-│   └── yijing/                  # 易经参考数据
+│   └── yijing/                  # 公版《周易》经传＋朱熹《周易本义》＋manifest.json
 └── addons/
     ├── symbol-field-weighing/   # 每盘使用的场域称重及元素方法
     └── miracle-anchor-addon/   # Miracle 数据、展开与条件质检
@@ -69,7 +77,10 @@ symbol-anchor-check/
 
 ```bash
 python phase3_unfold.py input.json
+python yijing_unfold.py --hex "风泽中孚" --yao "九二" --changed "风雷益"
 ```
+
+`yijing_unfold.py` 默认使用 `data/yijing/` 的公版《周易》经传与宋·朱熹《周易本义》短注，同时计算上下卦德、互错综、当位得中、乘承比应与动变转换；传 `--no-yijing-pack` 可只输出纯几何标尺，传 `--yijing-pack <目录>` 或本地配置 `yijing.local.json` 可挂载自备注疏包。
 
 输出 JSON 的 `per_card` 保留逐牌属性，`spread_synthesis` 给出主牌汇总与参与口径。将该输出连同原问和原包交给 Agent，要求它继续读取 Skill 并完成后续流程。更多输入形式与证据规则见 [输入与证据接口](references/input-and-evidence.md)。
 
@@ -78,11 +89,12 @@ python phase3_unfold.py input.json
 | 变量 | 覆盖内容 |
 |---|---|
 | `SYMBOL_ANCHOR_DATA` | 含 `atu.json`、`pips.json`、`courts.json` 的目录；默认是仓库的 `data/tarot/` |
+| `SYMBOL_ANCHOR_YIJING_DATA` | 含 64 卦公版 JSON 与 `manifest.json` 的目录；默认是仓库的 `data/yijing/` |
 | `MIRACLE_ADDON_DIR` | 含 `miracle_unfold.py` 与 `miracle.json` 的扩展目录；默认使用随包 addon |
 
 ## 验证范围
 
-本版通过 28 项程序检查，覆盖输入兼容、主补归属，以及以下独立运行场景：标准 78 张 × 正逆位在不带 Miracle 模块的目录中展开；14 张 Miracle × 正逆位使用 bundled addon 展开；混合包的 Aether、宫廷质量与统计范围；缺少 Miracle 模块时，对应输入明确失败且不输出部分结果。JSON 文件与标准输入两种入口均已覆盖。
+程序检查覆盖标准 78 张与 Miracle 14 张正逆位展开、混合包统计、缺失 Miracle 明确失败，以及 64 卦 386 爻（含用九用六）公版《周易》经传与朱熹《本义》完整性校验、`yijing_unfold.py` 公版／纯几何／显式包模式与隔离目录运行校验。
 
 这些检查验证程序行为与数据接口。LLM 的整场判断、候选推导和最终解释仍需要实际执行 Skill，并接受使用者校准。
 
@@ -96,7 +108,7 @@ Book T 数据来源沿用 **Israel Regardie, *The Golden Dawn*（Llewellyn 第 6
 
 ## License
 
-MIT。第三方原著、出版文本与原牌组素材的权利说明见 [SOURCES.md](SOURCES.md)。
+代码脚本（`phase3_unfold.py`、`card_meanings.py`、`zhouyi_geometry.py`、`yijing_unfold.py`、`addons/miracle-anchor-addon/miracle_unfold.py` 与 `tests/`）采用 **MIT**；随包《周易》经传与朱熹《周易本义》的维基文库录入文本、字形规范化与句读整理层按 **CC BY-SA 4.0** 分发。完整来源与第三方权利边界见 [SOURCES.md](SOURCES.md)。
 
 
 ## 可选 Kico 大阿卡纳牌意 DLC

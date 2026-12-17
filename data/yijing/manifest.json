@@ -1,0 +1,949 @@
+{
+  "schema_version": 2,
+  "license": {
+    "classic_and_benyi_sources": "Public domain historical texts (Zhouyi经传; Song·Zhu Xi《周易本义》文渊阁四库全书本) hosted on Chinese Wikisource (CC BY-SA 4.0 transcription/normalization/punctuation layer)",
+    "geometry_and_scripts": "MIT"
+  },
+  "hexagram_count": 64,
+  "line_count": 386,
+  "benyi_volumes": {
+    "vol1": {
+      "page": "周易本義 (四庫全書本)/卷1",
+      "pageid": 209584,
+      "revid": 12946269
+    },
+    "vol2": {
+      "page": "周易本義 (四庫全書本)/卷2",
+      "pageid": 209587,
+      "revid": 12946270
+    }
+  },
+  "classic_errata_count": 5,
+  "classic_errata": [
+    {
+      "hex": 38,
+      "slot": "三爻.yao_ci",
+      "from": "𧤊",
+      "to": "掣",
+      "reason": "Avoid CJK Ext-B glyph; matches Siku Benyi"
+    },
+    {
+      "hex": 49,
+      "slot": "gua_ci/六二/小象/彖",
+      "from": "已日",
+      "to": "己日",
+      "reason": "Corrects stem 己 jǐ typo per classical text & Benyi 62"
+    },
+    {
+      "hex": 59,
+      "slot": "初爻.yao_ci",
+      "from": "吉，悔亡。",
+      "to": "吉。",
+      "reason": "Removes stray 悔亡 (belongs to 九二) per Siku Benyi"
+    },
+    {
+      "hex": 60,
+      "slot": "二爻.xiang",
+      "from": "不出门庭，失时极也。",
+      "to": "不出门庭，凶，失时极也。",
+      "reason": "Restores omitted 凶 per Siku Benyi"
+    },
+    {
+      "hex": 61,
+      "slot": "三爻.xiang",
+      "from": "可鼓或罢",
+      "to": "或鼓或罢",
+      "reason": "Corrects 可鼓 typo per Siku Benyi"
+    }
+  ],
+  "benyi_ocr_errata_count": 53,
+  "benyi_ocr_errata": [
+    {
+      "hex": 1,
+      "slot": "初爻",
+      "from": "常观此象",
+      "to": "当观此象",
+      "reason": "四库OCR「當」误作「常」（凡遇乾而此爻变者，当观此象而玩其占也）"
+    },
+    {
+      "hex": 2,
+      "slot": "二爻",
+      "from": "固坤之也",
+      "to": "固坤之直也",
+      "reason": "四库本脱「直」字（柔顺正固，坤之直也；赋形有定，坤之方也；德合无疆，坤之大也）"
+    },
+    {
+      "hex": 3,
+      "slot": "二爻",
+      "from": "求与已为婚",
+      "to": "求与己为婚",
+      "reason": "四库OCR「己」误作「已」（乃求与己为婚媾耳）"
+    },
+    {
+      "hex": 3,
+      "slot": "二爻",
+      "from": "但已守正故",
+      "to": "但己守正故",
+      "reason": "四库OCR「己」误作「已」（但己守正，故不之许）"
+    },
+    {
+      "hex": 3,
+      "slot": "四爻",
+      "from": "以应于已故",
+      "to": "以应于己故",
+      "reason": "四库OCR「己」误作「已」（守正居下以应于己）"
+    },
+    {
+      "hex": 4,
+      "slot": "三爻",
+      "from": "金赂已而挑",
+      "to": "金赂己而挑",
+      "reason": "四库OCR「己」误作「已」（盖以金赂己而挑之）"
+    },
+    {
+      "hex": 5,
+      "slot": "五爻",
+      "from": "宴乐之其言",
+      "to": "宴乐之具言",
+      "reason": "四库OCR「具」误作「其」（酒食，宴乐之具，言安以待之）"
+    },
+    {
+      "hex": 6,
+      "slot": "gua_benyi",
+      "from": "又为已险而",
+      "to": "又为己险而",
+      "reason": "四库OCR「己」误作「已」（又为己险而彼健，与「彼」对举）"
+    },
+    {
+      "hex": 8,
+      "slot": "五爻",
+      "from": "皆来比已显",
+      "to": "皆来比己显",
+      "reason": "四库OCR「己」误作「已」（卦之群阴皆来比己）"
+    },
+    {
+      "hex": 8,
+      "slot": "五爻",
+      "from": "开⚋面之网",
+      "to": "开一面之网",
+      "reason": "四库OCR将「一」误识为阴爻符号「⚋」（开一面之网）"
+    },
+    {
+      "hex": 10,
+      "slot": "五爻",
+      "from": "为夫决其履",
+      "to": "为夬决其履",
+      "reason": "四库本形近OCR误字：据九五「夬履」经文及《周易本义》原文，当为「夬决其履」（夬，决也），误作「夫」"
+    },
+    {
+      "hex": 11,
+      "slot": "四爻",
+      "from": "故几言不富者",
+      "to": "故凡言不富者",
+      "reason": "四库本形近OCR误字：《周易本义》原文作「故凡言不富者，皆阴爻也」，「凡」形近误校为「几」"
+    },
+    {
+      "hex": 11,
+      "slot": "五爻",
+      "from": "虚已下应",
+      "to": "虚己下应",
+      "reason": "四库本形近OCR误字：《周易本义》原文作「柔中虚己，下应九二」，「己」（自身）形近误校为「已」"
+    },
+    {
+      "hex": 15,
+      "slot": "上爻",
+      "from": "征已之邑国",
+      "to": "征己之邑国",
+      "reason": "四库本形近OCR误字：《周易本义》原文作「故可以征己之邑国而已」，「己」（自己）形近误校为「已」"
+    },
+    {
+      "hex": 17,
+      "slot": "gua_benyi",
+      "from": "随已能随物",
+      "to": "随己能随物",
+      "reason": "四库OCR「己/已」形近讹误；意谓己能随物（与下文「物来随己」对文）"
+    },
+    {
+      "hex": 17,
+      "slot": "gua_benyi",
+      "from": "物来随已",
+      "to": "物来随己",
+      "reason": "四库OCR「己/已」形近讹误；意谓物来随己（与上文「己能随物」对文）"
+    },
+    {
+      "hex": 17,
+      "slot": "三爻",
+      "from": "任而已随之",
+      "to": "任而己随之",
+      "reason": "四库OCR「己/已」形近讹误；六三亲比九四，意谓「而己随之」"
+    },
+    {
+      "hex": 20,
+      "slot": "gua_benyi",
+      "from": "又肉顺外巽",
+      "to": "又内顺外巽",
+      "reason": "四库OCR「内/肉」形近讹误；观卦下坤上巽，即「内顺外巽」"
+    },
+    {
+      "hex": 20,
+      "slot": "三爻",
+      "from": "独观已所行",
+      "to": "独观己所行",
+      "reason": "四库OCR「己/已」形近讹误；释「观我生」，意谓「独观己所行」"
+    },
+    {
+      "hex": 20,
+      "slot": "五爻",
+      "from": "当观已所行",
+      "to": "当观己所行",
+      "reason": "四库OCR「己/已」形近讹误；释「观我生」，本卦小象注亦作「观己所行」"
+    },
+    {
+      "hex": 21,
+      "slot": "gua_benyi",
+      "from": "顺口之象",
+      "to": "颐口之象",
+      "reason": "四库OCR「颐/顺」形近讹误（繁体「頤」讹作「順」）；噬嗑上下两阳而中虚，象颐口（彖曰「颐中有物」）"
+    },
+    {
+      "hex": 22,
+      "slot": "gua_benyi",
+      "from": "文上乂内离",
+      "to": "文上又内离",
+      "reason": "四库OCR「又/乂」形近讹误；承上卦变，复以二体言「又内离而外艮」"
+    },
+    {
+      "hex": 23,
+      "slot": "三爻",
+      "from": "而已独应之",
+      "to": "而己独应之",
+      "reason": "四库OCR「己/已」形近讹误；六三独应上九，意谓「而己独应之」"
+    },
+    {
+      "hex": 24,
+      "slot": "gua_benyi",
+      "from": "道乂内震外",
+      "to": "道又内震外",
+      "reason": "四库OCR「又/乂」形近讹误；承上「故有亨道」，复以二体言「又内震外坤」"
+    },
+    {
+      "hex": 26,
+      "slot": "四爻",
+      "from": "谓福衡者",
+      "to": "谓楅衡者",
+      "reason": "四库本 OCR 扫校形近误字：据《诗·鲁颂·閟宫》「夏而楅衡」及诸本《周易本义》，「福衡」应作「楅衡」（木旁误作示旁）。"
+    },
+    {
+      "hex": 34,
+      "slot": "五爻",
+      "from": "或作疆之场",
+      "to": "或作疆场之场",
+      "reason": "四库全书本 OCR 扫校脱漏「场」（場）字，按文义及《周易本义》通行本「或作疆场（埸）之场（埸），亦通」补正。"
+    },
+    {
+      "hex": 35,
+      "slot": "gua_benyi",
+      "from": "庶画日三接",
+      "to": "庶昼日三接",
+      "reason": "四库全书本 OCR 形近讹误，「画」（畫）为「昼」（晝）之误，与本卦卦辞「昼日三接」不合。"
+    },
+    {
+      "hex": 38,
+      "slot": "上爻",
+      "from": "睽弧谓六三",
+      "to": "睽孤谓六三",
+      "reason": "四库全书本 OCR 形近讹误，「弧」为「孤」之误，此处释上九爻辞「睽孤」。"
+    },
+    {
+      "hex": 40,
+      "slot": "四爻",
+      "from": "相指初",
+      "to": "拇指初",
+      "reason": "四库全书本 OCR 形近讹误，「相」为「拇」之误，此处承前文音注「拇茂后反」释九四爻辞「解而拇」。"
+    },
+    {
+      "hex": 41,
+      "slot": "四爻",
+      "from": "阳刚益已而损",
+      "to": "阳刚益己而损",
+      "reason": "四库本OCR错字：「已」误代「己」（以初九之阳刚益己）"
+    },
+    {
+      "hex": 41,
+      "slot": "上爻",
+      "from": "不待损已然后",
+      "to": "不待损己然后",
+      "reason": "四库本OCR错字：「已」误代「己」（不待损己然后可以益人）"
+    },
+    {
+      "hex": 44,
+      "slot": "二爻",
+      "from": "然制之在已故",
+      "to": "然制之在己故",
+      "reason": "四库本OCR错字：「已」误代「己」（制之在己）"
+    },
+    {
+      "hex": 44,
+      "slot": "三爻",
+      "from": "下不过于初上",
+      "to": "下不遇于初上",
+      "reason": "四库本OCR错字：「遇」误作「过」，与下文「既无所遇」及姤卦取义相照应"
+    },
+    {
+      "hex": 44,
+      "slot": "四爻",
+      "from": "而不及于已故",
+      "to": "而不及于己故",
+      "reason": "四库本OCR错字：「已」误代「己」（不及于己）"
+    },
+    {
+      "hex": 45,
+      "slot": "gua_benyi",
+      "from": "能聚已之精神",
+      "to": "能聚己之精神",
+      "reason": "四库本OCR错字：「已」误代「己」（人必能聚己之精神）"
+    },
+    {
+      "hex": 47,
+      "slot": "gua_benyi",
+      "from": "二五则中又有",
+      "to": "二五刚中又有",
+      "reason": "四库本OCR错字：「刚」误作「则」（九二、九五皆阳居卦中，与彖传「以刚中也」相合）"
+    },
+    {
+      "hex": 49,
+      "slot": "gua_benyi",
+      "from": "故必已日而后",
+      "to": "故必己日而后",
+      "reason": "四库 OCR 己/已形近致讹，与革卦卦辞「己日乃孚」及本义六二经文「己日」一致"
+    },
+    {
+      "hex": 49,
+      "slot": "二爻",
+      "from": "然必已日然后",
+      "to": "然必己日然后",
+      "reason": "四库 OCR 己/已形近致讹，承本爻经文「己日乃革之」作「己日」"
+    },
+    {
+      "hex": 50,
+      "slot": "gua_benyi",
+      "from": "上阳为有鼎",
+      "to": "上阳为铉有鼎",
+      "reason": "Wikisource 四库底本原为「鉉」字图片(<img alt=\"鉉\">)，抽取脚本 itertext() 遗漏，补回「铉」"
+    },
+    {
+      "hex": 50,
+      "slot": "五爻",
+      "from": "之物贯耳以",
+      "to": "之物铉贯耳以",
+      "reason": "Wikisource 四库底本原为「鉉」字图片(<img alt=\"鉉\">)，抽取脚本 itertext() 遗漏，补回「铉」"
+    },
+    {
+      "hex": 50,
+      "slot": "五爻",
+      "from": "或曰金以上",
+      "to": "或曰金铉以上",
+      "reason": "Wikisource 四库底本原为「鉉」字图片(<img alt=\"鉉\">)，抽取脚本 itertext() 遗漏，补回「铉」"
+    },
+    {
+      "hex": 50,
+      "slot": "上爻",
+      "from": "于象为而以",
+      "to": "于象为铉而以",
+      "reason": "Wikisource 四库底本原为「鉉」字图片(<img alt=\"鉉\">)，抽取脚本 itertext() 遗漏，补回「铉」"
+    },
+    {
+      "hex": 50,
+      "slot": "上爻",
+      "from": "故有玉之象",
+      "to": "故有玉铉之象",
+      "reason": "Wikisource 四库底本原为「鉉」字图片(<img alt=\"鉉\">)，抽取脚本 itertext() 遗漏，补回「铉」"
+    },
+    {
+      "hex": 51,
+      "slot": "gua_benyi",
+      "from": "以雷言七所以",
+      "to": "以雷言匕所以",
+      "reason": "四库 OCR 形近致讹，「匕」（取鼎实之匙）误扫作「七」"
+    },
+    {
+      "hex": 52,
+      "slot": "三爻",
+      "from": "以过则不中",
+      "to": "以过刚不中",
+      "reason": "四库 OCR 形近致讹，「刚」（剛）误扫作「则」（則）"
+    },
+    {
+      "hex": 53,
+      "slot": "gua_benyi",
+      "from": "象焉乂自二",
+      "to": "象焉又自二",
+      "reason": "四库 OCR 形近致讹，「又」误扫作「乂」"
+    },
+    {
+      "hex": 53,
+      "slot": "四爻",
+      "from": "六四乘则而",
+      "to": "六四乘刚而",
+      "reason": "四库 OCR 形近致讹，「刚」（剛）误扫作「则」（則）"
+    },
+    {
+      "hex": 56,
+      "slot": "gua_benyi",
+      "from": "不可须叟离",
+      "to": "不可须臾离",
+      "reason": "四库 OCR 形近致讹，「臾」（须臾）误扫作「叟」"
+    },
+    {
+      "hex": 59,
+      "slot": "三爻",
+      "from": "有私于已之象",
+      "to": "有私于己之象",
+      "reason": "四库 OCR 形近误字，「己」误作「已」（朱熹注作「有私于己之象也」）"
+    },
+    {
+      "hex": 61,
+      "slot": "四爻",
+      "from": "谓初与已为匹",
+      "to": "谓初与己为匹",
+      "reason": "四库 OCR 形近误字，「己」误作「已」（朱熹注作「马匹，谓初与己为匹」）"
+    },
+    {
+      "hex": 62,
+      "slot": "三爻",
+      "from": "故占者能过防",
+      "to": "若占者能过防",
+      "reason": "四库 OCR 涉前句「故其象占如此」误作「故」，据通行本及《周易折中》当为「若占者能过防之」"
+    },
+    {
+      "hex": 64,
+      "slot": "gua_benyi",
+      "from": "如此向所利哉",
+      "to": "如此何所利哉",
+      "reason": "四库 OCR 形近误字，「何」误作「向」（朱熹注作「占者如此，何所利哉？」）"
+    },
+    {
+      "hex": 64,
+      "slot": "三爻",
+      "from": "将出乎故有利",
+      "to": "将出乎坎有利",
+      "reason": "四库 OCR 误字，「坎」误作「故」（朱熹注作「将出乎坎，有利涉之象」，且双行小注半行恰为18字槽位）"
+    }
+  ],
+  "classic_pages": [
+    {
+      "number": 1,
+      "name": "乾为天",
+      "page": "周易/乾",
+      "revid": 2404991,
+      "timestamp": "2024-05-09T09:29:29Z"
+    },
+    {
+      "number": 2,
+      "name": "坤为地",
+      "page": "周易/坤",
+      "revid": 2404999,
+      "timestamp": "2024-05-09T09:29:59Z"
+    },
+    {
+      "number": 3,
+      "name": "水雷屯",
+      "page": "周易/屯",
+      "revid": 10643482,
+      "timestamp": "2026-09-27T03:00:04Z"
+    },
+    {
+      "number": 4,
+      "name": "山水蒙",
+      "page": "周易/蒙",
+      "revid": 10645379,
+      "timestamp": "2026-09-27T03:39:23Z"
+    },
+    {
+      "number": 5,
+      "name": "水天需",
+      "page": "周易/需",
+      "revid": 10643261,
+      "timestamp": "2026-09-27T02:55:21Z"
+    },
+    {
+      "number": 6,
+      "name": "天水讼",
+      "page": "周易/訟",
+      "revid": 10645409,
+      "timestamp": "2026-09-27T03:39:59Z"
+    },
+    {
+      "number": 7,
+      "name": "地水师",
+      "page": "周易/師",
+      "revid": 2405011,
+      "timestamp": "2024-05-09T09:30:35Z"
+    },
+    {
+      "number": 8,
+      "name": "水地比",
+      "page": "周易/比",
+      "revid": 10645543,
+      "timestamp": "2026-09-27T03:42:47Z"
+    },
+    {
+      "number": 9,
+      "name": "风天小畜",
+      "page": "周易/小畜",
+      "revid": 10645530,
+      "timestamp": "2026-09-27T03:42:32Z"
+    },
+    {
+      "number": 10,
+      "name": "天泽履",
+      "page": "周易/履",
+      "revid": 10647513,
+      "timestamp": "2026-09-27T04:25:09Z"
+    },
+    {
+      "number": 11,
+      "name": "地天泰",
+      "page": "周易/泰",
+      "revid": 2106138,
+      "timestamp": "2022-02-16T00:35:51Z"
+    },
+    {
+      "number": 12,
+      "name": "天地否",
+      "page": "周易/否",
+      "revid": 10645603,
+      "timestamp": "2026-09-27T03:44:00Z"
+    },
+    {
+      "number": 13,
+      "name": "天火同人",
+      "page": "周易/同人",
+      "revid": 10645635,
+      "timestamp": "2026-09-27T03:44:44Z"
+    },
+    {
+      "number": 14,
+      "name": "火天大有",
+      "page": "周易/大有",
+      "revid": 10645712,
+      "timestamp": "2026-09-27T03:46:24Z"
+    },
+    {
+      "number": 15,
+      "name": "地山谦",
+      "page": "周易/謙",
+      "revid": 2106142,
+      "timestamp": "2022-02-16T00:37:04Z"
+    },
+    {
+      "number": 16,
+      "name": "雷地豫",
+      "page": "周易/豫",
+      "revid": 10645735,
+      "timestamp": "2026-09-27T03:46:53Z"
+    },
+    {
+      "number": 17,
+      "name": "泽雷随",
+      "page": "周易/隨",
+      "revid": 13682578,
+      "timestamp": "2026-11-27T01:43:16Z"
+    },
+    {
+      "number": 18,
+      "name": "山风蛊",
+      "page": "周易/蠱",
+      "revid": 2106145,
+      "timestamp": "2022-02-16T00:38:30Z"
+    },
+    {
+      "number": 19,
+      "name": "地泽临",
+      "page": "周易/臨",
+      "revid": 2106146,
+      "timestamp": "2022-02-16T00:38:55Z"
+    },
+    {
+      "number": 20,
+      "name": "风地观",
+      "page": "周易/觀",
+      "revid": 10645159,
+      "timestamp": "2026-09-27T03:34:42Z"
+    },
+    {
+      "number": 21,
+      "name": "火雷噬嗑",
+      "page": "周易/噬嗑",
+      "revid": 10645753,
+      "timestamp": "2026-09-27T03:47:15Z"
+    },
+    {
+      "number": 22,
+      "name": "山火贲",
+      "page": "周易/賁",
+      "revid": 2405035,
+      "timestamp": "2024-05-09T09:32:07Z"
+    },
+    {
+      "number": 23,
+      "name": "山地剥",
+      "page": "周易/剝",
+      "revid": 10645800,
+      "timestamp": "2026-09-27T03:48:15Z"
+    },
+    {
+      "number": 24,
+      "name": "地雷复",
+      "page": "周易/復",
+      "revid": 10643037,
+      "timestamp": "2026-09-27T02:50:39Z"
+    },
+    {
+      "number": 25,
+      "name": "天雷无妄",
+      "page": "周易/无妄",
+      "revid": 10645038,
+      "timestamp": "2026-09-27T03:32:15Z"
+    },
+    {
+      "number": 26,
+      "name": "山天大畜",
+      "page": "周易/大畜",
+      "revid": 10646304,
+      "timestamp": "2026-09-27T03:59:06Z"
+    },
+    {
+      "number": 27,
+      "name": "山雷颐",
+      "page": "周易/頤",
+      "revid": 10643091,
+      "timestamp": "2026-09-27T02:51:46Z"
+    },
+    {
+      "number": 28,
+      "name": "泽风大过",
+      "page": "周易/大過",
+      "revid": 10645184,
+      "timestamp": "2026-09-27T03:35:14Z"
+    },
+    {
+      "number": 29,
+      "name": "坎为水",
+      "page": "周易/坎",
+      "revid": 10646381,
+      "timestamp": "2026-09-27T04:00:41Z"
+    },
+    {
+      "number": 30,
+      "name": "离为火",
+      "page": "周易/離",
+      "revid": 14150014,
+      "timestamp": "2026-12-11T17:41:25Z"
+    },
+    {
+      "number": 31,
+      "name": "泽山咸",
+      "page": "周易/咸",
+      "revid": 10646450,
+      "timestamp": "2026-09-27T04:02:08Z"
+    },
+    {
+      "number": 32,
+      "name": "雷风恒",
+      "page": "周易/恒",
+      "revid": 10646486,
+      "timestamp": "2026-09-27T04:02:54Z"
+    },
+    {
+      "number": 33,
+      "name": "天山遁",
+      "page": "周易/遯",
+      "revid": 10645108,
+      "timestamp": "2026-09-27T03:33:40Z"
+    },
+    {
+      "number": 34,
+      "name": "雷天大壮",
+      "page": "周易/大壯",
+      "revid": 10646529,
+      "timestamp": "2026-09-27T04:03:48Z"
+    },
+    {
+      "number": 35,
+      "name": "火地晋",
+      "page": "周易/晉",
+      "revid": 10646579,
+      "timestamp": "2026-09-27T04:04:54Z"
+    },
+    {
+      "number": 36,
+      "name": "地火明夷",
+      "page": "周易/明夷",
+      "revid": 10644507,
+      "timestamp": "2026-09-27T03:20:43Z"
+    },
+    {
+      "number": 37,
+      "name": "风火家人",
+      "page": "周易/家人",
+      "revid": 2405005,
+      "timestamp": "2024-05-09T09:30:20Z"
+    },
+    {
+      "number": 38,
+      "name": "火泽睽",
+      "page": "周易/睽",
+      "revid": 10646622,
+      "timestamp": "2026-09-27T04:05:49Z"
+    },
+    {
+      "number": 39,
+      "name": "水山蹇",
+      "page": "周易/蹇",
+      "revid": 2405036,
+      "timestamp": "2024-05-09T09:32:11Z"
+    },
+    {
+      "number": 40,
+      "name": "雷水解",
+      "page": "周易/解",
+      "revid": 10646666,
+      "timestamp": "2026-09-27T04:06:43Z"
+    },
+    {
+      "number": 41,
+      "name": "山泽损",
+      "page": "周易/損",
+      "revid": 10646704,
+      "timestamp": "2026-09-27T04:07:31Z"
+    },
+    {
+      "number": 42,
+      "name": "风雷益",
+      "page": "周易/益",
+      "revid": 10646726,
+      "timestamp": "2026-09-27T04:08:03Z"
+    },
+    {
+      "number": 43,
+      "name": "泽天夬",
+      "page": "周易/夬",
+      "revid": 2405003,
+      "timestamp": "2024-05-09T09:30:15Z"
+    },
+    {
+      "number": 44,
+      "name": "天风姤",
+      "page": "周易/姤",
+      "revid": 10646826,
+      "timestamp": "2026-09-27T04:10:10Z"
+    },
+    {
+      "number": 45,
+      "name": "泽地萃",
+      "page": "周易/萃",
+      "revid": 10647546,
+      "timestamp": "2026-09-27T04:25:52Z"
+    },
+    {
+      "number": 46,
+      "name": "地风升",
+      "page": "周易/升",
+      "revid": 10646879,
+      "timestamp": "2026-09-27T04:11:17Z"
+    },
+    {
+      "number": 47,
+      "name": "泽水困",
+      "page": "周易/困",
+      "revid": 10647032,
+      "timestamp": "2026-09-27T04:14:24Z"
+    },
+    {
+      "number": 48,
+      "name": "水风井",
+      "page": "周易/井",
+      "revid": 10645240,
+      "timestamp": "2026-09-27T03:36:25Z"
+    },
+    {
+      "number": 49,
+      "name": "泽火革",
+      "page": "周易/革",
+      "revid": 10643173,
+      "timestamp": "2026-09-27T02:53:30Z"
+    },
+    {
+      "number": 50,
+      "name": "火风鼎",
+      "page": "周易/鼎",
+      "revid": 10647086,
+      "timestamp": "2026-09-27T04:15:34Z"
+    },
+    {
+      "number": 51,
+      "name": "震为雷",
+      "page": "周易/震",
+      "revid": 10644930,
+      "timestamp": "2026-09-27T03:29:43Z"
+    },
+    {
+      "number": 52,
+      "name": "艮为山",
+      "page": "周易/艮",
+      "revid": 10647135,
+      "timestamp": "2026-09-27T04:16:35Z"
+    },
+    {
+      "number": 53,
+      "name": "风山渐",
+      "page": "周易/漸",
+      "revid": 2560535,
+      "timestamp": "2025-05-11T22:11:31Z"
+    },
+    {
+      "number": 54,
+      "name": "雷泽归妹",
+      "page": "周易/歸妹",
+      "revid": 10647182,
+      "timestamp": "2026-09-27T04:17:35Z"
+    },
+    {
+      "number": 55,
+      "name": "雷火丰",
+      "page": "周易/豐",
+      "revid": 10645290,
+      "timestamp": "2026-09-27T03:37:28Z"
+    },
+    {
+      "number": 56,
+      "name": "火山旅",
+      "page": "周易/旅",
+      "revid": 10647234,
+      "timestamp": "2026-09-27T04:18:40Z"
+    },
+    {
+      "number": 57,
+      "name": "巽为风",
+      "page": "周易/巽",
+      "revid": 10644966,
+      "timestamp": "2026-09-27T03:30:30Z"
+    },
+    {
+      "number": 58,
+      "name": "兑为泽",
+      "page": "周易/兌",
+      "revid": 2404993,
+      "timestamp": "2024-05-09T09:29:35Z"
+    },
+    {
+      "number": 59,
+      "name": "风水涣",
+      "page": "周易/渙",
+      "revid": 10647580,
+      "timestamp": "2026-09-27T04:26:36Z"
+    },
+    {
+      "number": 60,
+      "name": "水泽节",
+      "page": "周易/節",
+      "revid": 2405027,
+      "timestamp": "2024-05-09T09:31:27Z"
+    },
+    {
+      "number": 61,
+      "name": "风泽中孚",
+      "page": "周易/中孚",
+      "revid": 10647425,
+      "timestamp": "2026-09-27T04:23:02Z"
+    },
+    {
+      "number": 62,
+      "name": "雷山小过",
+      "page": "周易/小過",
+      "revid": 10643238,
+      "timestamp": "2026-09-27T02:54:52Z"
+    },
+    {
+      "number": 63,
+      "name": "水火既济",
+      "page": "周易/既濟",
+      "revid": 2572417,
+      "timestamp": "2025-06-24T03:32:03Z"
+    },
+    {
+      "number": 64,
+      "name": "火水未济",
+      "page": "周易/未濟",
+      "revid": 10647450,
+      "timestamp": "2026-09-27T04:23:32Z"
+    }
+  ],
+  "files_sha256": {
+    "01_乾为天.json": "f01c886698584322a752b69709da10604f1cc5438f5b4fbecdf4c531f60d145a",
+    "02_坤为地.json": "a893a32103d575ec363326ad6d5a1ba6db6295b68b7f7ad11fbd582475619f13",
+    "03_水雷屯.json": "ba775981daaf246d29a2561ee199575f5a092a45cdb3be4935bd5b280e8cab09",
+    "04_山水蒙.json": "19d61d3297ba0aeb7dade4cbe8726dc56db99c0460e21341e1d4b5efe7c65391",
+    "05_水天需.json": "7d5d8a814fcc77b344d616b7c3558f697324f5750ebdf75fc28ca84491abeb55",
+    "06_天水讼.json": "b2e92ea4f1bbe47f6b386f8a06e53d52f5eea99749fcbf5b42f82177495dd26c",
+    "07_地水师.json": "0adeb63a8a8958ceba59714bb947307511fa93019f38d5e95f974fe3661d7f60",
+    "08_水地比.json": "d1ef8e9607527d344c3194441333921fcb6d56c58802bb88b33448924daa8c62",
+    "09_风天小畜.json": "9d3f46e93ea00c0641dc0edfc62eb871cb2e4cde2490e0b63b1f6c80f3bad1e8",
+    "10_天泽履.json": "f5d1f4f2d03c7c88e77b0e30a9b3cf57c3af3b17bfce39e45209fca44f10c0bd",
+    "11_地天泰.json": "e1f210179c5e1a5ed3b85041f3a34b50dd4485fe4c2857c96b5a1f7b5d6226b7",
+    "12_天地否.json": "30bb0570f8eb32dcd05e1715f1a0183995948b325942ccaabbfb816c9b947faa",
+    "13_天火同人.json": "dbc8871746131093b67340407bde435bdb3581930f0109bd81e0fb7c2b90ebd7",
+    "14_火天大有.json": "cb97c882a54f58ab647279c96784030c3017a1f129f2bf5d05360ad8520ad814",
+    "15_地山谦.json": "dc7e72c21b58836c8fbd4823a8a9ecc9c71459104a8aa1c230303cb70e31c5d0",
+    "16_雷地豫.json": "eb2066fabbcf3f66895e6d3455294e35e3d5b56b4c12267f98c111d6d7d283b7",
+    "17_泽雷随.json": "cce3dc850e8fddf0037fdcdc37cefb53746fcc468eadd3bed4d8b6ed1590dd21",
+    "18_山风蛊.json": "cbc517f18421b5447e759fcb35da337a852f8471009deaec648cabf15fe75947",
+    "19_地泽临.json": "9ad983c11e24d4845b074770d6a7ce0ef3db4c0402f2767a94e2b7fc8b292b87",
+    "20_风地观.json": "9a71126b504da2b8b3bd9418a242e1f74e3616935d04fcd0e170940834785ec6",
+    "21_火雷噬嗑.json": "20b15f4050a84cc132af0337a0289f19cd1ee5c164d92d2d20911610d0d82f5f",
+    "22_山火贲.json": "adef34c3cf54a67d1004fd5abd5f400d0d346a84109f666de43547e9baf7c91f",
+    "23_山地剥.json": "92a0617d58707b6bacbb67c1cf4b6de685c93dc3fc29740b559032696aaab86b",
+    "24_地雷复.json": "7e83e4df7829e6c09dfef3d0b66f1bddab67d67cf1c9f1cea878d3091c3c676b",
+    "25_天雷无妄.json": "1e0ef4e96f0417c8df0c44dc16d9419c94f7a6d523cecb35b7d2ee8cf06e1eba",
+    "26_山天大畜.json": "b98d4d09b0e2cc6f447b41f085a18c4708553b14aa18d62362ae05970e979aae",
+    "27_山雷颐.json": "bc8364ea27d098dd3761498f95c5c8bf698da71c2ae76b9d27d92e7234d73833",
+    "28_泽风大过.json": "7b19e8c728a6840d3111781822ee0eac8c68640552c897f37df1e671ab310536",
+    "29_坎为水.json": "3449905a4d5472061b4fe83a19ee5b68bff596181347f7aa222e7a7ded69cb61",
+    "30_离为火.json": "e904a7ef1d74e32308fb1df5f27de87cc91319bd037a3daa35403721e97f0a56",
+    "31_泽山咸.json": "469753a4cb82e423ad6772b8441f62640d67792c3a16dc370c622500b9dff74f",
+    "32_雷风恒.json": "d30447dbda8e0d80003a7b39fd7d495248a745429e5b336dea27bf7349f952a7",
+    "33_天山遁.json": "19f64ea71f963bbae506fc9bd47fa9c75d7af7c8f42c9db838db1a13659b868b",
+    "34_雷天大壮.json": "42a8d07a683f9be7c0e41d83bf59a28e8b9f7e91b168f3a4e140ddb61022e353",
+    "35_火地晋.json": "0fdbe6de63081c1976a3d963c4b12289a7f14df3fff7f628a7eac90b65dd6c47",
+    "36_地火明夷.json": "a8263fa2c89d849514de6898eb571132d19b14208e7d435c89767afa6137fade",
+    "37_风火家人.json": "cd6be6519cdf6dfd3115c8d1f8a405a57b97c2a536300de5f72aada73669ed89",
+    "38_火泽睽.json": "44f89512d991da68db51d7a66bd3dc535c428f0e7c793957e37951696500ee79",
+    "39_水山蹇.json": "3530b56401c688c50deb4f3a06f68b4ccaec0b335e04dd17e7c8a7a8d5aa917b",
+    "40_雷水解.json": "64ff46aa7096ff8919b10774c47084c99af4edbffc909197cc2000e6d620ffb3",
+    "41_山泽损.json": "7a351175b6225bcc55b54f02f895377fe463346d023b8d727d012cd7e0b47db6",
+    "42_风雷益.json": "172d13a6c4bf37ffd62b8cef335736a1b16d05efdcf422f972893ba1b3132815",
+    "43_泽天夬.json": "a7d28ac9d23a77adebf47ec57aa3e837a0be52f63bc2ef1cbe342aa8775f3581",
+    "44_天风姤.json": "442f947a59cc244704d66313a82cb87715382ff9a7a24c32ac726e7767ad44bd",
+    "45_泽地萃.json": "8f2b49c316fa4d9dbc798b7621e976c87d9b3b00e13a8f64ca0f2e5a1d765f85",
+    "46_地风升.json": "b12ac1e1c392d7eeff38147e37fb8759c4d8e04b2fb2c0daba4a7a7328c8fab1",
+    "47_泽水困.json": "954abaf2a572ca9d7e8660af83a4429b66a95e651ca54d73e162c0f6c6837ff8",
+    "48_水风井.json": "cdb5da8e2ab5e9a86d8b12b3293188217cf1b4ba1c9e630e09d9f11acac44683",
+    "49_泽火革.json": "86adfcd4e954ce21812ce7378598a245d851acf1fc92bf1573dd4a7e80dc833b",
+    "50_火风鼎.json": "255a286fc7fa24e5c38e486cfa992be6bb60048b92e24e0706ba8b15d1cabfc3",
+    "51_震为雷.json": "cb3d2bb7a28705ed1c3abca70d3ad3650153ac247ae083a6bd711ea341fa4d7d",
+    "52_艮为山.json": "342bd80f99b5bf1cf58df2dfff7e25c3472cd86112c5688dcf012fa053412911",
+    "53_风山渐.json": "c66a5c1669200d0faf4822994729300cacb9bc97ce1bf5edec80d3b697dc1285",
+    "54_雷泽归妹.json": "ae6f81a2ac678341b398d2c109b260a750a3578ad3a8d9ce06e073edcd290e83",
+    "55_雷火丰.json": "68d8f3bde815e978ec3414fbca2edaa160afadda3a63ddffb842587286bf6b69",
+    "56_火山旅.json": "e05579333a637c4d0cc5b3284ce579cf0ac81a53b8d50681adec393d3b22be75",
+    "57_巽为风.json": "c32a778857864441f4653d252b4afe55f2bea8ce54e8bf49518cfeb6797f4f0d",
+    "58_兑为泽.json": "16d8ec7c6af0082c524f6a144d5962d98e07ebc64e9e68c8e62d34b081b73f99",
+    "59_风水涣.json": "5ba5c523e4450d99a60133b8a8997b01b2efed4ec81d4b7a87b107964fbcde3e",
+    "60_水泽节.json": "55b266b9d97e26c7267959521603aa13ea806ee84d6d83d43bc4718719905549",
+    "61_风泽中孚.json": "73f3bf6d8605132365de6601bfe2d7623425395328b03fbbc28c5b9e3375aa17",
+    "62_雷山小过.json": "df333e03c19662e357fce3b5580e7e542bb4e6667e4a61a950bac603d6e36dd9",
+    "63_水火既济.json": "95563620f88ff72d4a96c38f5902a922020cb43a705e077abe92e9ec8317ba1d",
+    "64_火水未济.json": "2179a9cc6836235300f8d6ee0d4f641e582f17618f7b882fd5ab383d80569ce1"
+  }
+}
