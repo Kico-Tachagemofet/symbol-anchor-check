@@ -66,7 +66,7 @@ python phase3_unfold.py input.json
 python yijing_unfold.py --hex "本卦名" --yao "动爻" --changed "之卦名"
 ```
 
-含易经卦象时同步运行 `yijing_unfold.py`，展开爻位几何标尺与随包公版经传／朱熹《周易本义》（或按本地 `yijing.local.json` / `--yijing-pack` 读取用户自备注疏包）。
+含易经卦象时同步运行 `yijing_unfold.py`，展开爻位几何标尺、本卦六爻完整阶梯（`hexagram_yao_ladder`）、动爻关联爻（`relational_lines`：应／比／承／乘）、之卦同位爻与随包公版经传／朱熹《周易本义》（或按本地 `yijing.local.json` / `--yijing-pack` 挂载用户自备注疏包并同屏合参公版《本义》）。
 
 首次构造输入、处理补牌或引入图像时，读取 [references/input-and-evidence.md](references/input-and-evidence.md)。逐张保留已确认的牌名、位格和正逆位，缺项先核对已有记录。
 
@@ -148,7 +148,7 @@ Phase 3 的通用逆位提示描述同一能量的受压、未成熟或失控变
 
 | 系统 | 逐项读取 | 与 narrowed_field 的核对问题 |
 |---|---|---|
-| 易经 | 依据 `yijing_unfold.py` 展开的爻位几何标尺、经传（卦辞／彖／大象／爻辞／小象）与《周易本义》短注（或本地注疏包），读本卦场景、变爻动作、之卦走向 | 同向、反向还是张力？动作或变化补了什么？ |
+| 易经 | 依据 `yijing_unfold.py` 输出并读取 [references/yijing-structural-lens.md](references/yijing-structural-lens.md)，完成四步结构拆解：①去喻体提爻位力学（兼查表层双关）②同卦六爻换词／阶段差分③关联爻与古注分歧转候选＋双主体双向落位④经卦转换＋之卦边界＋之卦同位爻三连镜 | 同向、反向还是张力？系统拓扑与动作变化补了哪一层？ |
 | 骰子 | 行星力量、星座方式、宫位领域、飞星流向 | 力量以什么方式落在哪个领域，怎样在领域间流动？ |
 | 字卡 | 三张逐字引用，并各列主体／对象／动作落点 | 哪项内容被明确，哪项指涉仍开放？ |
 
