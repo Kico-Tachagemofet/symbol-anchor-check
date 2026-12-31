@@ -2,6 +2,11 @@
 
 以下记录面向使用者的公开版本变化；较早条目依据仓库已有提交历史整理。
 
+## v4.3.5 — 2026-12-31
+
+- **牌意读取器 `card_meanings.py` 升级至 v1.1.0，接入渐进覆盖牌意包（v1.1.0：22 张大阿卡纳＋权杖数字牌一至十）**：兼容旧版 `coverage="major_arcana"`（22 张）与新版 `coverage="partial"` / `"full_78"`（按 `covered_groups` 与 78 张 Book T 稳定 ID 逐张校验 SHA-256）；`enrich_anchor()` 对主牌与补牌中已收录的大牌及权杖数字牌统一按身份去重挂载 `author_meanings` 与 `author_meaning_ref`，未收录小牌、宫廷牌与奇迹牌安全跳过且不伪造引用。
+- **`addons/symbol-field-weighing/` 新增 `references/minor-derivation-from-wands.md` 并同步 `references/meaning-pack.md`**：明确已收录权杖双段正文（核心主干＋表达不畅）在正逆位均先保留核心前提再按全场元素关系辨认顺畅或失衡分支；对尚未收录定制牌意的其余 46 张标准小牌与宫廷牌，规定参照权杖牌组四条标尺（本花色职责与元素阶梯边界、花色性质校准源质／等级并剥离极端承诺与多牌合成象、阶段距离留口、不拆核心前提的三向度表达不畅候选）结合 Book T 属性推演。
+
 ## v4.3.4 — 2026-12-21
 
 - **`yijing_unfold.py` 补全同卦六爻差分、关联爻对位与双注合参**：展开输出新增本卦完整六爻阶梯（`hexagram_yao_ladder`，高亮动爻以便直接对比同卦换词与阶段差）、动爻正应／敌应与上下比邻承乘爻几何及原文摘录（`geometry.moving_line.relations` 与 `moving_line.relational_lines`）；本地挂载 schema v1 注疏包时自动同屏合参随包公版朱熹《周易本义》短注（`public_benyi`）并补全之卦同位爻注疏，将历代训诂分歧显影为可检验的结构候选。

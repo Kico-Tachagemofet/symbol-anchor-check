@@ -1,8 +1,13 @@
-# Symbol Anchor Check v4.3.4
+# Symbol Anchor Check v4.3.5
 
 面向 AI Agent 的塔罗属性与解读 Skill。它以 Golden Dawn / Book T 属性为底稿，先看整场怎样运作，再比较事件解释，最后把有依据的部分写成人能理解的答案。
 
 本 Skill 用于已完成的 **5.1 Lite 完整符号包**及其追问：塔罗主牌与补牌、字卡、占星骰子、易经。它处理已有材料，不负责抽取。随附的 Phase 3 脚本也可以单独展开标准塔罗牌阵的属性；只有属性输出时，工作尚未到达解读终点。
+
+## v4.3.5 改了什么
+
+- **牌意读取器升级至 v1.1.0，接入渐进覆盖牌意包 v1.1.0（22 张大牌＋权杖数字牌一至十）**：兼容旧版 22 张大牌包与渐进扩展包，对主补位中已收录的大牌与权杖数字牌去重加载完整双段正文（核心主干＋表达不畅），未收录卡牌安全跳过且不伪造引用。
+- **场域称重新增 [待完善小牌与宫廷牌推演方法卡](addons/symbol-field-weighing/references/minor-derivation-from-wands.md)**：尚未收录定制牌意的其余 46 张小牌与宫廷牌统一参照权杖牌组四条标尺结合 Book T 属性推演。
 
 ## v4.3.4 改了什么
 
@@ -55,7 +60,7 @@ symbol-anchor-check/
 ├── phase3_unfold.py
 ├── yijing_unfold.py             # 易经爻位几何与公版经传／本义展开
 ├── zhouyi_geometry.py           # 纯传统爻位与互错综几何引擎
-├── card_meanings.py             # 可选大阿卡纳牌意读取器
+├── card_meanings.py             # 可选作者牌意包读取器（v1.1.0）
 ├── references/                  # 输入、图像、易经四步结构镜头与可选口吻
 ├── data/
 │   ├── tarot/                   # 标准 78 张：atu / pips / courts
@@ -119,9 +124,9 @@ Book T 数据来源沿用 **Israel Regardie, *The Golden Dawn*（Llewellyn 第 6
 代码脚本（`phase3_unfold.py`、`card_meanings.py`、`zhouyi_geometry.py`、`yijing_unfold.py`、`addons/miracle-anchor-addon/miracle_unfold.py` 与 `tests/`）采用 **MIT**；随包《周易》经传与朱熹《周易本义》的维基文库录入文本、字形规范化与句读整理层按 **CC BY-SA 4.0** 分发。完整来源与第三方权利边界见 [SOURCES.md](SOURCES.md)。
 
 
-## 可选 Kico 大阿卡纳牌意 DLC
+## 可选 Kico 塔罗牌意 DLC
 
-支持 [Kico 大阿卡纳牌意 v1.0.0](https://github.com/Kico-Tachagemofet/kico-tarot-meanings)。
+支持 [Kico 塔罗牌意 v1.1.0](https://github.com/Kico-Tachagemofet/kico-tarot-meanings)（向下兼容 v1.0.0）。
 安装本 skill 不自动启用或下载正文。使用 `--meanings-pack <包目录>` 开启，
 `--no-meanings` 显式关闭；错误会明确报告。
 正文按本次需要加载，并记录包版本、单牌版本、校验值和文本 token 增量。

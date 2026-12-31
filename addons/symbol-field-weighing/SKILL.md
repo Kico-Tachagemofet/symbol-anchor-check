@@ -41,6 +41,7 @@ description: "在已有属性资料上先看整场，经场景、问题与当事
 | 同质、相对、融合与转换需要解释 | [hot-cold-dry-moist.md](references/hot-cold-dry-moist.md) | 两性质分别作用，哪个共享性质充当中介，当前组合产生什么结果 |
 | 单元素功能偏弱／强化，或元素组合明显；原问关心平衡与持续性 | [element-combinations.md](references/element-combinations.md) | 单元素缺乏／强化、风火与水土、另四组组合的能力和代价；按本盘材料取其适用面 |
 | 小牌号数阶段相近难分，三柱偏向明显，或受压小牌需区分问题层次 | [sephiroth-and-pips.md](references/sephiroth-and-pips.md) | 1–10 源质出力阶段、左中右柱倾向，以及受压四花色的落点区分 |
+| 盘中含尚未收录作者牌意的小牌或宫廷牌，需从属性推演主干边界与表达不畅候选 | [minor-derivation-from-wands.md](references/minor-derivation-from-wands.md) | 守本花色边界与元素阶梯、花色性质校准源质／等级、阶段留口及三向度表达不畅候选 |
 
 框架表供分析时查用，结论沿用原有共振／张力项呈现。关系用一句话写清主体、两端材料和连接理由；不同模型保留各自定义。框架原理提供读法，当前材料支持本次判断。
 
